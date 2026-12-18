@@ -1,3 +1,110 @@
 <!doctype html>
-<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>LOAY // ADMIN</title><link rel="stylesheet" href="style.css"></head>
-<body><main class="admin-shell"><h1>VOID / ADMIN</h1><p>Admin panel foundation. Connect Supabase Auth + Storage before enabling uploads.</p><form id="login-form"><label>Email <input type="email" id="email" required></label><label>Password <input type="password" id="password" required></label><button type="submit">SIGN IN</button></form><p id="status" role="status"></p><section id="dashboard" hidden><h2>Portfolio uploads</h2><p>After Supabase setup, upload work thumbnails, photography and videos here.</p><button id="logout" type="button">SIGN OUT</button></section></main><script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script><script src="config.js"></script><script src="admin.js"></script></body></html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1">
+  <meta name="theme-color" content="#080808">
+  <title>VOID // CONTROL ROOM</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Space+Mono:wght@400;700&family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="admin.css">
+  <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
+  <script src="config.js"></script>
+</head>
+<body>
+  <header class="topbar">
+    <a class="brand" href="./index.html" aria-label="VOID home">
+      <span class="brand-mark">V</span>
+      <span><b>VOID</b><small>CONTROL ROOM</small></span>
+    </a>
+    <div class="top-actions">
+      <span id="connectionState" class="connection">CONNECTING</span>
+      <button id="logoutBtn" class="btn btn-quiet hidden" type="button">SIGN OUT</button>
+    </div>
+  </header>
+
+  <main class="container">
+    <section class="intro">
+      <p class="eyebrow">VOID / CONTENT MANAGEMENT SYSTEM</p>
+      <h1>CONTROL <span>ROOM.</span></h1>
+      <p class="muted">Manage your identity, portfolio, media and incoming project briefs.</p>
+    </section>
+
+    <section id="loginView" class="panel login-panel">
+      <p class="eyebrow">PRIVATE ACCESS</p>
+      <h2>ADMIN LOGIN</h2>
+      <p class="muted">Sign in with the admin account created in Supabase Authentication.</p>
+      <form id="loginForm">
+        <label for="loginEmail">EMAIL</label>
+        <input id="loginEmail" type="email" autocomplete="username" required placeholder="admin@email.com">
+        <label for="loginPassword">PASSWORD</label>
+        <input id="loginPassword" type="password" autocomplete="current-password" required placeholder="Password">
+        <button class="btn btn-primary full-width" type="submit">ENTER CONTROL ROOM ↗</button>
+      </form>
+      <p id="loginStatus" class="status" role="status" aria-live="polite"></p>
+    </section>
+
+    <section id="dashboardView" class="hidden">
+      <nav class="dash-nav">
+        <a href="#identity">IDENTITY</a><a href="#portfolio">PORTFOLIO</a><a href="#archive">ARCHIVE</a><a href="#briefs">BRIEFS</a>
+      </nav>
+
+      <section id="identity" class="panel">
+        <div class="section-head"><div><p class="eyebrow">01 / HOMEPAGE</p><h2>IDENTITY & INTRO</h2></div></div>
+        <form id="settingsForm">
+          <div class="grid two">
+            <div><label for="heroTitleInput">HERO TITLE</label><input id="heroTitleInput" maxlength="120" placeholder="LOAY MAHMOUD"></div>
+            <div><label for="heroSubtitleInput">ROLE / SUBTITLE</label><input id="heroSubtitleInput" maxlength="180" placeholder="FILMMAKER / DIRECTOR / EDITOR"></div>
+            <div class="span-two">
+              <label for="heroPortraitFile">PROFILE / HERO IMAGE</label>
+              <div class="upload-box"><input id="heroPortraitFile" type="file" accept="image/jpeg,image/png,image/webp,image/avif"><img id="heroPortraitPreview" class="preview hidden" alt="Hero preview"></div>
+              <label for="heroPortraitUrlInput">OR IMAGE URL</label><input id="heroPortraitUrlInput" type="url" placeholder="https://...">
+            </div>
+            <div class="span-two"><label for="heroDescInput">HERO DESCRIPTION</label><textarea id="heroDescInput" rows="3" maxlength="1500" placeholder="Short introduction..."></textarea></div>
+            <div class="span-two"><label for="aboutTextInput">ABOUT BIO</label><textarea id="aboutTextInput" rows="5" maxlength="5000" placeholder="About you..."></textarea></div>
+          </div>
+          <div class="actions"><button class="btn btn-primary" type="submit">SAVE IDENTITY ↗</button></div>
+        </form>
+        <p id="settingsStatus" class="status" role="status" aria-live="polite"></p>
+      </section>
+
+      <section id="portfolio" class="panel">
+        <div class="section-head"><div><p class="eyebrow">02 / CONTENT</p><h2 id="formHeading">ADD NEW WORK</h2></div><button id="cancelEditBtn" class="btn btn-quiet small hidden" type="button">CANCEL EDIT</button></div>
+        <form id="workForm">
+          <div class="grid two">
+            <div><label for="workTitle">PROJECT TITLE *</label><input id="workTitle" required maxlength="180" placeholder="Project name"></div>
+            <div><label for="workCategory">CATEGORY *</label><select id="workCategory"><option value="films">Films</option><option value="music-videos">Music Videos</option><option value="commercials">Commercials</option><option value="photography">Photography</option><option value="vfx">VFX / 3D</option><option value="bts">Behind the Scenes</option></select></div>
+            <div><label for="mediaType">MEDIA TYPE *</label><select id="mediaType"><option value="youtube">YouTube link</option><option value="video">Upload video</option><option value="image">Upload image</option></select></div>
+            <div><label for="sortOrder">DISPLAY ORDER</label><input id="sortOrder" type="number" step="1" value="0"></div>
+            <div class="span-two" id="youtubeGroup"><label for="youtubeUrl">YOUTUBE URL *</label><input id="youtubeUrl" type="url" placeholder="https://youtu.be/..."></div>
+            <div class="span-two hidden" id="videoUploadGroup"><label for="videoFile">VIDEO FILE (MAX 150 MB)</label><div class="upload-box"><input id="videoFile" type="file" accept="video/mp4,video/webm,video/quicktime"></div><label for="videoUrlFallback">OR VIDEO URL</label><input id="videoUrlFallback" type="url" placeholder="https://..."></div>
+            <div class="span-two hidden" id="imageGroup"><label for="imageFile">IMAGE FILE (MAX 10 MB)</label><div class="upload-box"><input id="imageFile" type="file" accept="image/jpeg,image/png,image/webp,image/avif"><img id="imagePreview" class="preview hidden" alt="Image preview"></div><label for="imageUrlFallback">OR IMAGE URL</label><input id="imageUrlFallback" type="url" placeholder="https://..."></div>
+            <div class="span-two"><label for="thumbFile">CUSTOM THUMBNAIL (OPTIONAL)</label><div class="upload-box"><input id="thumbFile" type="file" accept="image/jpeg,image/png,image/webp,image/avif"><img id="thumbPreview" class="preview hidden" alt="Thumbnail preview"></div><label for="thumbUrl">OR THUMBNAIL URL</label><input id="thumbUrl" type="url" placeholder="https://..."></div>
+            <div class="span-two"><label for="workDescription">DESCRIPTION / ROLE</label><textarea id="workDescription" rows="3" maxlength="2000" placeholder="Director, editor, VFX, production..."></textarea></div>
+            <div class="span-two publish-row"><label><input id="isPublished" type="checkbox" checked> PUBLISH ON WEBSITE</label></div>
+          </div>
+          <div class="actions"><button id="saveWorkBtn" class="btn btn-primary" type="submit">SAVE WORK ↗</button><button id="resetWorkBtn" class="btn btn-quiet" type="button">CLEAR FORM</button></div>
+        </form>
+        <p id="formStatus" class="status" role="status" aria-live="polite"></p>
+      </section>
+
+      <section id="archive" class="panel">
+        <div class="section-head"><div><p class="eyebrow">03 / LIBRARY</p><h2>MANAGE WORKS</h2></div><button id="refreshWorksBtn" class="btn btn-quiet small" type="button">REFRESH</button></div>
+        <div class="grid two filters">
+          <div><label for="filterCategory">CATEGORY</label><select id="filterCategory"><option value="all">All categories</option><option value="films">Films</option><option value="music-videos">Music Videos</option><option value="commercials">Commercials</option><option value="photography">Photography</option><option value="vfx">VFX / 3D</option><option value="bts">Behind the Scenes</option></select></div>
+          <div><label for="filterStatus">STATUS</label><select id="filterStatus"><option value="all">All</option><option value="published">Published</option><option value="hidden">Hidden</option></select></div>
+        </div>
+        <p id="listStatus" class="status" role="status" aria-live="polite"></p><div id="workList" class="work-list"></div>
+      </section>
+
+      <section id="briefs" class="panel">
+        <div class="section-head"><div><p class="eyebrow">04 / INBOX</p><h2>PROJECT BRIEFS</h2></div><button id="refreshBriefsBtn" class="btn btn-quiet small" type="button">REFRESH BRIEFS</button></div>
+        <p id="briefsStatus" class="status" role="status" aria-live="polite"></p><div id="briefsList" class="brief-list"></div>
+      </section>
+    </section>
+  </main>
+  <footer>VOID — YOUR WORK DESERVES MORE.</footer>
+  <script src="admin.js"></script>
+</body>
+</html>
