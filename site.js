@@ -13,7 +13,7 @@ const GITHUB_API_ROOT = `https://api.github.com/repos/${GITHUB_OWNER}/${GITHUB_R
 const GITHUB_TOKEN = "";
 
 // Manual signature text if you want JS to set a custom string; leave "" to keep the HTML text as-is.
-const MANUAL_SIGNATURE_OVERRIDE = "";
+const MANUAL_SIGNATURE_OVERRIDE = "Loay Mahmoud // Filmmaker & Director";
 
 const heroSection = document.getElementById("heroSection");
 const heroBg = document.getElementById("heroBg");
@@ -55,7 +55,6 @@ function applyHeroBackground(imageUrl) {
 }
 
 async function loadHeroSettings() {
-    // Optional manual URL stored in localStorage if tested directly in browser
     const localHero = localStorage.getItem("void_hero_bg_url") || "";
     if (isValidHttpUrl(localHero)) {
         applyHeroBackground(localHero);
@@ -97,6 +96,7 @@ function githubHeaders(token, json=false) {
 }
 
 function setAdminStatus(message, type="") {
+    if (!adminStatus) return;
     adminStatus.textContent = message;
     adminStatus.className = "admin-status" + (type ? " " + type : "");
 }
@@ -156,11 +156,12 @@ async function loadPhotography() {
         renderAdminOrder();
     } catch (error) {
         console.error(error);
-        gallery.innerHTML = `<div class="photo-loading">// PHOTOGRAPHY ARCHIVE ERROR<br><br>${escapeHtml(error.message)}</div>`;
+        if (gallery) gallery.innerHTML = `<div class="photo-loading">// PHOTOGRAPHY ARCHIVE ERROR<br><br>${escapeHtml(error.message)}</div>`;
     }
 }
 
 function renderGallery() {
+    if (!gallery) return;
     gallery.innerHTML = "";
     if (!photos.length) {
         gallery.innerHTML = '<div class="photo-loading">// NO PHOTOS FOUND IN /PHOTOGRAPHY</div>';
@@ -380,27 +381,27 @@ async function uploadPhotos() {
     }
 }
 
-document.getElementById("lightboxClose").addEventListener("click", closeLightbox);
-document.getElementById("lightboxNext").addEventListener("click", nextPhoto);
-document.getElementById("lightboxPrev").addEventListener("click", previousPhoto);
-lightbox.addEventListener("click", e => { if (e.target === lightbox) closeLightbox(); });
+document.getElementById("lightboxClose")?.addEventListener("click", closeLightbox);
+document.getElementById("lightboxNext")?.addEventListener("click", nextPhoto);
+document.getElementById("lightboxPrev")?.addEventListener("click", previousPhoto);
+lightbox?.addEventListener("click", e => { if (e.target === lightbox) closeLightbox(); });
 document.addEventListener("keydown", e => {
-    if (!lightbox.classList.contains("active")) return;
+    if (!lightbox || !lightbox.classList.contains("active")) return;
     if (e.key === "Escape") closeLightbox();
     if (e.key === "ArrowRight") nextPhoto();
     if (e.key === "ArrowLeft") previousPhoto();
 });
 
-document.getElementById("loadAdmin").addEventListener("click", () => {
+document.getElementById("loadAdmin")?.addEventListener("click", () => {
     adminToken = tokenInput.value.trim() || GITHUB_TOKEN;
     if (!adminToken) { setAdminStatus("Paste your GitHub token in the field above.", "error"); return; }
     setAdminStatus("✓ Token loaded in memory. You can now upload and save order.", "ok");
 });
-document.getElementById("uploadPhotos").addEventListener("click", uploadPhotos);
-document.getElementById("savePhotoOrder").addEventListener("click", savePhotoOrder);
-document.getElementById("reloadPhotos").addEventListener("click", async () => { setAdminStatus("Reloading..."); await loadPhotography(); setAdminStatus("✓ Gallery reloaded.", "ok"); });
+document.getElementById("uploadPhotos")?.addEventListener("click", uploadPhotos);
+document.getElementById("savePhotoOrder")?.addEventListener("click", savePhotoOrder);
+document.getElementById("reloadPhotos")?.addEventListener("click", async () => { setAdminStatus("Reloading..."); await loadPhotography(); setAdminStatus("✓ Gallery reloaded.", "ok"); });
 
-tokenInput.addEventListener("change", () => { adminToken = tokenInput.value.trim() || GITHUB_TOKEN; });
+tokenInput?.addEventListener("change", () => { adminToken = tokenInput.value.trim() || GITHUB_TOKEN; });
 
 initManualSignatures();
 loadHeroSettings();
