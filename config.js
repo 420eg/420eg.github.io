@@ -1,6 +1,9 @@
-// Public client configuration only. Add your Supabase project URL and anon key here.
-// NEVER put a service_role key in frontend code.
-window.VOID_CONFIG = {
-  SUPABASE_URL: '',
-  SUPABASE_ANON_KEY: ''
+
+export const SUPABASE_URL = "https://cfxtgovimmudbvyzvvwu.supabase.co";
+
+export const SUPABASE_ANON_KEY = "sb_publishable_9QDHGEP4ktBl_CCMNhesBA_TQjNlvj6";
+
+export const supabaseConfig = {
+  url: SUPABASE_URL,
+  key: SUPABASE_ANON_KEY
 };
