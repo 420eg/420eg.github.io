@@ -7,6 +7,7 @@
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Caveat:wght@600;700&display=swap" rel="stylesheet">
+<script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
 
 <link rel="stylesheet" href="style.css">
 </head>
@@ -15,11 +16,7 @@
 
 <header>
     <div class="brand brand-row">
-        <span class="brand-mark" aria-hidden="true">
-            <svg viewBox="0 0 48 36" width="26" height="20" fill="none" xmlns="http://www.w3.org/2000/svg">
-                <path d="M4 31C4 12 10 5 14.5 5C19 5 23.5 14 24 23C24.5 14 29 5 33.5 5C38 5 44 12 44 31" stroke="#ff0033" stroke-width="5.5" stroke-linecap="round" stroke-linejoin="round"/>
-            </svg>
-        </span>
+        <span class="brand-mark" aria-hidden="true">V</span>
         <div>
             <h1>LOAY MAHMOUD<span>.</span></h1>
             <p class="tag">Filmmaker // Post-Production // Photography</p>
@@ -28,20 +25,24 @@
     <div class="tag">[ CAIRO, EG // PORTFOLIO ]</div>
 </header>
 
-<section class="hero">
-    <h2 class="hero-title">VISUAL CHAOS.<br><mark>CINEMATIC</mark> PRECISION.</h2>
-    <p class="hero-bio">
-        Filmmaker, Director, Video Editor, 3D Artist, and Photographer.
-        Specializing in high-energy music videos, narrative films, urban aesthetics,
-        and visual archiving.
-    </p>
-    <div class="skills-badges">
-        <span class="badge">Director</span>
-        <span class="badge">Assistant Director</span>
-        <span class="badge">1st Art Director</span>
-        <span class="badge">3D &amp; VFX</span>
-        <span class="badge">Video Editing</span>
-        <span class="badge">Photography</span>
+<section class="hero" id="heroSection">
+    <div class="hero-bg" id="heroBg" aria-hidden="true"></div>
+    <div class="hero-scrim" aria-hidden="true"></div>
+    <div class="hero-inner">
+        <h2 class="hero-title">VISUAL CHAOS.<br><mark>CINEMATIC</mark> PRECISION.</h2>
+        <p class="hero-bio">
+            Filmmaker, Director, Video Editor, 3D Artist, and Photographer.
+            Specializing in high-energy music videos, narrative films, urban aesthetics,
+            and visual archiving.
+        </p>
+        <div class="skills-badges">
+            <span class="badge">Director</span>
+            <span class="badge">Assistant Director</span>
+            <span class="badge">1st Art Director</span>
+            <span class="badge">3D &amp; VFX</span>
+            <span class="badge">Video Editing</span>
+            <span class="badge">Photography</span>
+        </div>
     </div>
 </section>
 
@@ -54,7 +55,7 @@
     <div class="card">
         <div class="video-container">
             <iframe src="https://player.vimeo.com/video/1202099833" allowfullscreen></iframe>
-            <span class="card-signature">Loay Mahmoud</span>
+            <span class="card-signature" data-manual-signature>Loay Mahmoud // Director &amp; Editor</span>
         </div>
         <div class="card-content">
             <div>
@@ -72,7 +73,7 @@
     <div class="card">
         <div class="video-container">
             <iframe src="https://www.youtube.com/embed/SvdXt8kx3T8" allowfullscreen></iframe>
-            <span class="card-signature">Loay Mahmoud</span>
+            <span class="card-signature" data-manual-signature>Loay Mahmoud // Director &amp; Editor</span>
         </div>
         <div class="card-content">
             <div>
@@ -91,7 +92,7 @@
     <div class="card">
         <div class="video-container">
             <iframe src="https://www.youtube.com/embed/fs7eof86VUU" allowfullscreen></iframe>
-            <span class="card-signature">Loay Mahmoud</span>
+            <span class="card-signature" data-manual-signature>Loay Mahmoud // Director &amp; Editor</span>
         </div>
         <div class="card-content">
             <div>
@@ -109,7 +110,7 @@
     <div class="card">
         <div class="video-container">
             <iframe src="https://www.youtube.com/embed/2N2ppPw_Kao" allowfullscreen></iframe>
-            <span class="card-signature">Loay Mahmoud</span>
+            <span class="card-signature" data-manual-signature>Loay Mahmoud // Director &amp; Editor</span>
         </div>
         <div class="card-content">
             <div>
@@ -128,7 +129,7 @@
     <div class="card">
         <div class="video-container">
             <iframe src="https://www.youtube.com/embed/kNC-IFA1gqE" allowfullscreen></iframe>
-            <span class="card-signature">Loay Mahmoud</span>
+            <span class="card-signature" data-manual-signature>Loay Mahmoud // Director &amp; Editor</span>
         </div>
         <div class="card-content">
             <div>
@@ -147,7 +148,7 @@
     <div class="card">
         <div class="video-container">
             <iframe src="https://www.youtube.com/embed/nthwse81QMs" allowfullscreen></iframe>
-            <span class="card-signature">Loay Mahmoud</span>
+            <span class="card-signature" data-manual-signature>Loay Mahmoud // Director &amp; Editor</span>
         </div>
         <div class="card-content">
             <div>
@@ -165,7 +166,7 @@
     <div class="card">
         <div class="video-container">
             <iframe src="https://www.youtube.com/embed/GyuiavuJaTM" allowfullscreen></iframe>
-            <span class="card-signature">Loay Mahmoud</span>
+            <span class="card-signature" data-manual-signature>Loay Mahmoud // Director &amp; Editor</span>
         </div>
         <div class="card-content">
             <div>
@@ -183,7 +184,7 @@
     <div class="card">
         <div class="video-container">
             <iframe src="https://www.youtube.com/embed/zG76tYbTLLc" allowfullscreen></iframe>
-            <span class="card-signature">Loay Mahmoud</span>
+            <span class="card-signature" data-manual-signature>Loay Mahmoud // Director &amp; Editor</span>
         </div>
         <div class="card-content">
             <div>
@@ -202,7 +203,7 @@
     <div class="card">
         <div class="video-container">
             <iframe src="https://www.youtube.com/embed/pR-nySfZfJg" allowfullscreen></iframe>
-            <span class="card-signature">Loay Mahmoud</span>
+            <span class="card-signature" data-manual-signature>Loay Mahmoud // Director &amp; Editor</span>
         </div>
         <div class="card-content">
             <div>
@@ -224,7 +225,7 @@
     <div class="card vertical-card">
         <div class="video-container">
             <iframe src="https://www.youtube.com/embed/x_eRsQbBiB0" allowfullscreen></iframe>
-            <span class="card-signature">Loay Mahmoud</span>
+            <span class="card-signature" data-manual-signature>Loay Mahmoud // Director &amp; Editor</span>
         </div>
         <div class="card-content">
             <div>
@@ -239,7 +240,7 @@
     <div class="card vertical-card">
         <div class="video-container">
             <iframe src="https://www.youtube.com/embed/Bqu3cyebWJg" allowfullscreen></iframe>
-            <span class="card-signature">Loay Mahmoud</span>
+            <span class="card-signature" data-manual-signature>Loay Mahmoud // Director &amp; Editor</span>
         </div>
         <div class="card-content">
             <div>

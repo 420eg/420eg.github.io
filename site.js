@@ -1,6 +1,5 @@
-
 /* =========================================================
-   LOAY PORTFOLIO — PHOTOGRAPHY + GITHUB PHOTO MANAGER
+   LOAY PORTFOLIO — HERO BACKGROUND + SIGNATURES + PHOTOGRAPHY
    ========================================================= */
 
 const GITHUB_OWNER = "420eg";
@@ -13,6 +12,11 @@ const GITHUB_API_ROOT = `https://api.github.com/repos/${GITHUB_OWNER}/${GITHUB_R
 // Keep token in memory via the Photo Admin input rather than hard-coding it here.
 const GITHUB_TOKEN = "";
 
+// Manual signature text if you want JS to set a custom string; leave "" to keep the HTML text as-is.
+const MANUAL_SIGNATURE_OVERRIDE = "";
+
+const heroSection = document.getElementById("heroSection");
+const heroBg = document.getElementById("heroBg");
 const gallery = document.getElementById("photo-gallery");
 const lightbox = document.getElementById("lightbox");
 const lightboxImage = document.getElementById("lightboxImage");
@@ -27,6 +31,63 @@ let currentPhoto = 0;
 let adminToken = GITHUB_TOKEN;
 
 const imageRegex = /\.(jpg|jpeg|png|webp|gif)$/i;
+
+function isValidHttpUrl(val) {
+    if (!val || typeof val !== "string") return false;
+    try {
+        const u = new URL(val.trim());
+        return u.protocol === "https:" || u.protocol === "http:";
+    } catch {
+        return false;
+    }
+}
+
+function applyHeroBackground(imageUrl) {
+    if (!heroSection || !heroBg) return;
+    if (isValidHttpUrl(imageUrl)) {
+        const safeUrl = imageUrl.trim().replace(/"/g, "%22");
+        heroBg.style.backgroundImage = `url("${safeUrl}")`;
+        heroSection.classList.add("has-bg");
+    } else {
+        heroBg.style.backgroundImage = "";
+        heroSection.classList.remove("has-bg");
+    }
+}
+
+async function loadHeroSettings() {
+    // Optional manual URL stored in localStorage if tested directly in browser
+    const localHero = localStorage.getItem("void_hero_bg_url") || "";
+    if (isValidHttpUrl(localHero)) {
+        applyHeroBackground(localHero);
+    }
+
+    const cfg = window.HASEEB_CONFIG || window.VOID_CONFIG || {};
+    if (!window.supabase || !cfg.SUPABASE_URL || !cfg.SUPABASE_ANON_KEY) return;
+
+    try {
+        const db = window.supabase.createClient(cfg.SUPABASE_URL, cfg.SUPABASE_ANON_KEY);
+        const { data, error } = await db
+            .from("site_settings")
+            .select("*")
+            .eq("id", 1)
+            .maybeSingle();
+        if (error || !data) return;
+
+        const heroUrl = data.hero_image_url || data.hero_bg_url || data.showreel_url || "";
+        if (isValidHttpUrl(heroUrl)) {
+            applyHeroBackground(heroUrl);
+        }
+    } catch (_) {
+        // Keep current hero appearance if settings query isn't available
+    }
+}
+
+function initManualSignatures() {
+    if (!MANUAL_SIGNATURE_OVERRIDE.trim()) return;
+    document.querySelectorAll("[data-manual-signature]").forEach(el => {
+        el.textContent = MANUAL_SIGNATURE_OVERRIDE.trim();
+    });
+}
 
 function githubHeaders(token, json=false) {
     const headers = { "Accept": "application/vnd.github+json" };
@@ -341,4 +402,6 @@ document.getElementById("reloadPhotos").addEventListener("click", async () => { 
 
 tokenInput.addEventListener("change", () => { adminToken = tokenInput.value.trim() || GITHUB_TOKEN; });
 
+initManualSignatures();
+loadHeroSettings();
 loadPhotography();
