@@ -555,26 +555,30 @@ footer{
 .photo-card.drag-over { outline:2px solid var(--accent); outline-offset:-2px; }
 @media (max-width:600px){ .admin-grid{grid-template-columns:1fr;} }
 
-
-/* 3D GLOSSY INFLATED SPINNING LOGO */
+/* 3D GLOSSY SPINNING LOGO — COHESIVE VOID PALETTE */
 .logo-3d-wrap{
-    perspective:700px;
+    perspective:800px;
     display:inline-flex;
     align-items:center;
     justify-content:center;
-    padding:4px 8px;
+    padding:4px 6px;
 }
 .logo-3d{
+    position:relative;
     display:inline-flex;
     flex-direction:column;
     align-items:center;
-    line-height:0.86;
-    font-family:"Arial Black",Impact,sans-serif;
-    font-weight:900;
-    letter-spacing:-1px;
-    text-transform:uppercase;
+    justify-content:center;
+    min-width:96px;
+    padding:8px 12px;
+    border-radius:8px;
+    background:radial-gradient(circle at 30% 20%, rgba(255,0,51,.22), rgba(13,13,13,.96) 72%);
+    border:1px solid rgba(255,0,51,.55);
+    box-shadow:
+        0 0 18px rgba(255,0,51,.24),
+        inset 0 1px 0 rgba(255,255,255,.22);
     transform-style:preserve-3d;
-    animation:spinLogo360 7s linear infinite;
+    animation:spinLogo360 7.5s linear infinite;
     user-select:none;
     cursor:default;
 }
@@ -583,24 +587,44 @@ footer{
 }
 .logo-3d-word{
     display:inline-block;
-    font-size:1.45rem;
-    background:linear-gradient(180deg, #f3ff8a 0%, #c8f500 32%, #8ed100 68%, #5f9e00 100%);
+    font-family:"Arial Black",Impact,sans-serif;
+    font-size:1.05rem;
+    font-weight:900;
+    line-height:0.95;
+    letter-spacing:1.2px;
+    text-transform:uppercase;
+    background:linear-gradient(180deg, #ffffff 0%, #ffd6de 38%, #ff0033 78%, #99001f 100%);
     -webkit-background-clip:text;
     background-clip:text;
     color:transparent;
-    -webkit-text-stroke:1px #b8ee00;
+    -webkit-text-stroke:0.5px rgba(255,255,255,.35);
     filter:
-        drop-shadow(0 1px 0 #76b800)
-        drop-shadow(0 2px 0 #5a9400)
-        drop-shadow(0 3px 0 #3f6d00)
-        drop-shadow(0 6px 12px rgba(154,230,0,.45));
-    transform:translateZ(10px);
+        drop-shadow(0 1px 0 #7a0019)
+        drop-shadow(0 2px 0 #4d0010)
+        drop-shadow(0 4px 10px rgba(255,0,51,.45));
+    transform:translateZ(8px);
 }
 .logo-3d-word.sub{
-    font-size:1.05rem;
-    letter-spacing:0px;
+    font-size:0.78rem;
+    letter-spacing:1.8px;
+    margin-top:2px;
+    background:linear-gradient(180deg, #f3f3f3 0%, #c8c8c8 55%, #ff2a55 100%);
+    -webkit-background-clip:text;
+    background-clip:text;
+    color:transparent;
+    filter:
+        drop-shadow(0 1px 0 #3a000c)
+        drop-shadow(0 2px 6px rgba(255,0,51,.3));
 }
 @keyframes spinLogo360{
     0%{ transform:rotateY(0deg); }
     100%{ transform:rotateY(360deg); }
+}
+@media(max-width:700px){
+    .logo-3d{
+        min-width:82px;
+        padding:6px 9px;
+    }
+    .logo-3d-word{ font-size:.9rem; }
+    .logo-3d-word.sub{ font-size:.66rem; }
 }
