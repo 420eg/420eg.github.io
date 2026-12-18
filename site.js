@@ -13,7 +13,7 @@ const GITHUB_API_ROOT = `https://api.github.com/repos/${GITHUB_OWNER}/${GITHUB_R
 const GITHUB_TOKEN = "";
 
 // Manual signature text if you want JS to set a custom string; leave "" to keep the HTML text as-is.
-const MANUAL_SIGNATURE_OVERRIDE = "Loay Mahmoud // Filmmaker & Director";
+const MANUAL_SIGNATURE_OVERRIDE = ""; // Empty so signature pulls directly from Supabase Admin "DESCRIPTION / ROLE" field
 
 const heroSection = document.getElementById("heroSection");
 const heroBg = document.getElementById("heroBg");
@@ -403,6 +403,59 @@ document.getElementById("reloadPhotos")?.addEventListener("click", async () => {
 
 tokenInput?.addEventListener("change", () => { adminToken = tokenInput.value.trim() || GITHUB_TOKEN; });
 
+async function loadWorksRolesFromAdmin() {
+    const cfg = window.HASEEB_CONFIG || window.VOID_CONFIG || {};
+    if (!window.supabase || !cfg.SUPABASE_URL || !cfg.SUPABASE_ANON_KEY) return;
+
+    try {
+        const db = window.supabase.createClient(cfg.SUPABASE_URL, cfg.SUPABASE_ANON_KEY);
+        const { data: works, error } = await db
+            .from("works")
+            .select("title, media_url, description, is_published");
+        if (error || !Array.isArray(works) || !works.length) return;
+
+        // Helper to normalize video ID for matching
+        const getVideoKey = (url) => {
+            if (!url) return "";
+            const mVimeo = url.match(/vimeo\.com\/(?:video\/)?(\d+)/i);
+            if (mVimeo) return "vimeo:" + mVimeo[1];
+            const mYt = url.match(/(?:youtu\.be\/|youtube\.com\/(?:embed\/|watch\?v=|shorts\/))([a-zA-Z0-9_-]{6,})/i);
+            if (mYt) return "yt:" + mYt[1];
+            return url.trim().toLowerCase();
+        };
+
+        const byVideoKey = new Map();
+        const byTitle = new Map();
+        works.forEach(w => {
+            if (w.is_published === false) return;
+            const roleText = (w.description || "").trim();
+            if (!roleText) return;
+            const k = getVideoKey(w.media_url);
+            if (k) byVideoKey.set(k, roleText);
+            if (w.title) byTitle.set(w.title.trim().toLowerCase(), roleText);
+        });
+
+        document.querySelectorAll(".card").forEach(card => {
+            const sig = card.querySelector(".card-signature");
+            if (!sig) return;
+            const iframe = card.querySelector("iframe");
+            const link = card.querySelector("a.btn");
+            const titleEl = card.querySelector(".card-title");
+
+            const key = getVideoKey(iframe?.src || link?.href || "");
+            const titleKey = (titleEl?.textContent || "").trim().toLowerCase();
+            const role = byVideoKey.get(key) || byTitle.get(titleKey) || "";
+
+            if (role) {
+                sig.textContent = `Loay Mahmoud · ${role}`;
+            }
+        });
+    } catch (e) {
+        console.warn("Could not sync roles from Supabase:", e);
+    }
+}
+
 initManualSignatures();
 loadHeroSettings();
+loadWorksRolesFromAdmin();
 loadPhotography();
